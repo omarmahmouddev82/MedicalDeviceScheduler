@@ -1,0 +1,17 @@
+# Build output
+/build/
+/out/
+*.exe
+*.out
+*.o
+*.obj
+*.pdb
+*.ilk
+
+# VS Code local settings (shared tasks are committed; personal settings are ignored)
+.vscode/*
+!.vscode/tasks.json
+!.vscode/extensions.json
+
+# Visual Studio
+.vs/
