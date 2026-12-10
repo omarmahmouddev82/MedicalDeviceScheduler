@@ -1,39 +1,82 @@
-// Owner: Member 1 (Stack - LIFO, stores recent calibration results)
 #include "Stack.hpp"
+
 #include <iostream>
+
 using namespace std;
 
-Stack::Stack() : topNode(nullptr) {}
+Stack::Stack(){
 
-// TODO [Member 1]: free every node (pop until empty).
-Stack::~Stack() {
+topNode = nullptr;
+
 }
 
-// TODO [Member 1]: return true if the stack has no elements.
+Stack::~Stack () {
+
+while (topNode != nullptr){
+Node* temp = topNode;
+topNode = topNode->next;
+delete temp;
+}
+
+}
+
+
 bool Stack::isEmpty() const {
-    return true;
+if (topNode == nullptr) {
+return true;
+}
+else {
+return false;
 }
 
-// TODO [Member 1]: add a new node on top of the stack. Expected: O(1)
-void Stack::push(const CalibrationRecord& record) {
-    (void)record;
 }
 
-// TODO [Member 1]: remove the top node, copy its data into removedRecord,
-// return false if the stack is empty. Expected: O(1)
-bool Stack::pop(CalibrationRecord& removedRecord) {
-    (void)removedRecord;
-    return false;
+void Stack::push ( const CalibrationRecord& record ) {
+Node*newnode = new Node (record);
+newnode->next = topNode;
+topNode = newnode;
+
 }
 
-// TODO [Member 1]: copy the top data into topRecord WITHOUT removing it,
-// return false if the stack is empty. Expected: O(1)
-bool Stack::peek(CalibrationRecord& topRecord) const {
-    (void)topRecord;
-    return false;
+bool Stack::pop ( CalibrationRecord& removedRecord ) {
+if ( topNode == nullptr ) {
+return false;
+
+}
+Node* temp = topNode;
+removedRecord =topNode-> data;
+topNode = topNode -> next;
+delete temp;
+return true;
+
 }
 
-// TODO [Member 1]: print records from top to bottom (Device ID, Date, Result).
-// If empty print: "No calibration results yet."
-void Stack::display() const {
+bool Stack::peek (  CalibrationRecord& topRecord ) const{
+
+if ( topNode == nullptr ) {
+return false;
+}
+topRecord = topNode -> data;
+return true;
+
+}
+
+
+
+void Stack::display () const {
+
+if (topNode == nullptr ) {
+cout<< "No calibration results yet." << endl;
+return;
+}
+
+Node* ptr = topNode;
+
+while ( ptr != nullptr ) {
+cout<< ptr-> data.deviceId<< " | "
+<< ptr-> data.date << " | "
+<< ptr-> data.result << endl;
+ptr= ptr-> next;
+}
+
 }
