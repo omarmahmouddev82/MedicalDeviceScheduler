@@ -1,82 +1,84 @@
-#include "Stack.hpp"
 
+#include "Stack.hpp"
 #include <iostream>
 
 using namespace std;
 
-Stack::Stack(){
-
-topNode = nullptr;
-
+Stack::Stack() {
+    topNode = nullptr;
+    count = 0;
 }
 
-Stack::~Stack () {
-
-while (topNode != nullptr){
-Node* temp = topNode;
-topNode = topNode->next;
-delete temp;
+Stack::~Stack() {
+    while (topNode != nullptr) {
+        Node* temp = topNode;
+        topNode = topNode->next;
+        delete temp;
+    }
 }
-
-}
-
 
 bool Stack::isEmpty() const {
-if (topNode == nullptr) {
-return true;
-}
-else {
-return false;
+    return topNode == nullptr;
 }
 
+int Stack::size() const {
+    return count;
 }
 
-void Stack::push ( const CalibrationRecord& record ) {
-Node*newnode = new Node (record);
-newnode->next = topNode;
-topNode = newnode;
+void Stack::push(const CalibrationRecord& record) {
+    Node* newNode = new Node(record);
 
+    newNode->next = topNode;
+    topNode = newNode;
+
+    count++;
 }
 
-bool Stack::pop ( CalibrationRecord& removedRecord ) {
-if ( topNode == nullptr ) {
-return false;
+bool Stack::pop(CalibrationRecord& removedRecord) {
+    if (isEmpty()) {
+        return false;
+    }
 
-}
-Node* temp = topNode;
-removedRecord =topNode-> data;
-topNode = topNode -> next;
-delete temp;
-return true;
+    Node* temp = topNode;
 
-}
+    removedRecord = topNode->data;
+    topNode = topNode->next;
 
-bool Stack::peek (  CalibrationRecord& topRecord ) const{
+    delete temp;
 
-if ( topNode == nullptr ) {
-return false;
-}
-topRecord = topNode -> data;
-return true;
+    count--;
 
+    return true;
 }
 
+bool Stack::peek(CalibrationRecord& topRecord) const {
+    if (isEmpty()) {
+        return false;
+    }
 
+    topRecord = topNode->data;
 
-void Stack::display () const {
-
-if (topNode == nullptr ) {
-cout<< "No calibration results yet." << endl;
-return;
+    return true;
 }
 
-Node* ptr = topNode;
+void Stack::display() const {
+    if (isEmpty()) {
+        cout << "No calibration results yet." << endl;
+        return;
+    }
 
-while ( ptr != nullptr ) {
-cout<< ptr-> data.deviceId<< " | "
-<< ptr-> data.date << " | "
-<< ptr-> data.result << endl;
-ptr= ptr-> next;
-}
+    Node* current = topNode;
 
+    cout << "\nRecent Calibration Results:\n";
+
+    while (current != nullptr) {
+        cout << "Device ID: " << current->data.deviceId
+             << " | Date: " << current->data.date
+             << " | Result: " << current->data.result
+             << endl;
+
+        current = current->next;
+    }
+
+    cout << "Total results: " << count << endl;
 }

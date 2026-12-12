@@ -2,25 +2,23 @@
 #include "Device.hpp"
 using namespace std;
 
+const int maxDevices = 100;
+
 class DeviceQueue {
 private:
-    struct Node {
-        Device data;
-        Node* next;
-        explicit Node(const Device& value) : data(value), next(nullptr) {}
-    };
-    Node* frontNode;
-    Node* rearNode;
+    Device deviceQueue[maxDevices];
+    int deviceFront;
+    int deviceRear;
 
 public:
     DeviceQueue();
-    ~DeviceQueue();
-    DeviceQueue(const DeviceQueue&) = delete;
-    DeviceQueue& operator=(const DeviceQueue&) = delete;
 
     bool isEmpty() const;
+    bool isFull() const;
+    int size() const;
     void enqueue(const Device& device);
     bool dequeue(Device& removedDevice);
     bool front(Device& nextDevice) const;
+    bool contains(int deviceId) const;
     void display() const;
 };

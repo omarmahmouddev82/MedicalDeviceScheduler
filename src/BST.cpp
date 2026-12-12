@@ -69,3 +69,21 @@ void DeviceBST::inorder(Node* current) const {
 // TODO [Member 4]: if tree is empty print "No devices registered.", else call inorder(root).
 void DeviceBST::displayInOrder() const {
 }
+
+
+bool DeviceBST::isEmpty() const {
+    return root == nullptr;
+}
+
+bool DeviceBST::update(int id, const string& newName, const string& newDepartment) {
+    (void)id; (void)newName; (void)newDepartment;
+    return false;
+}
+
+void DeviceBST::preorder(Node* current) const {
+    (void)current;
+}
+
+void DeviceBST::displayPreOrder() const {
+    preorder(root);
+}

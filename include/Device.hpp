@@ -3,13 +3,13 @@
 using namespace std;
 
 struct Device {
-    int id{};
+    int id;
     string name;
     string department;
 };
 
 struct CalibrationRecord {
-    int deviceId{};
+    int deviceId;
     string date;
     string result;
     string notes;

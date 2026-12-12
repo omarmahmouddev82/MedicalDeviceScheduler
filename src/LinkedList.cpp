@@ -1,82 +1,90 @@
-// Owner: Member 3 (Linked List - calibration history records)
 #include "LinkedList.hpp"
 #include <iostream>
 using namespace std;
 
-CalibrationHistory::CalibrationHistory() : head(nullptr) {}
+CalibrationHistory::CalibrationHistory() : head(nullptr), tail(nullptr), count(0) {}
 
-//Delete every node in the list.
 CalibrationHistory::~CalibrationHistory() {
     Node *current = head;
-    while(current != nullptr){
+    while (current != nullptr) {
         Node *nextNode = current->next;
         delete current;
         current = nextNode;
     }
 }
 
-// TODO [Member 3]: return true if the list has no nodes.
 bool CalibrationHistory::isEmpty() const {
     return (head == nullptr);
 }
 
-// TODO [Member 3]: append a record at the end of the list.
-void CalibrationHistory::insert(const CalibrationRecord& record) {
-    Node *newNode = new Node(record);
-    if(head == nullptr){
-        head = newNode;
-        newNode->next = NULL;
-        return;
-    }
-    else{
-        Node *temp = head;
-        while(temp->next != nullptr){
-            temp = temp->next;
-        }
-        temp->next = newNode;
-        newNode = nullptr;
-    }
+int CalibrationHistory::size() const {
+    return count;
 }
 
-// TODO [Member 3]: delete the first node whose deviceId matches,
-// return false if not found.
+void CalibrationHistory::insert(const CalibrationRecord& record) {
+    Node *newNode = new Node(record);
+    if (head == nullptr) {
+        head = newNode;
+        tail = newNode;
+    } else {
+        tail->next = newNode;
+        tail = newNode;
+    }
+    count++;
+}
+
 bool CalibrationHistory::removeByDeviceId(int deviceId) {
-    //Case1: Empty List
-    if(head == nullptr)
+    if (head == nullptr)
         return false;
-    //Case2: First Node matches
-    if(head->data.deviceId == deviceId){
+
+    if (head->data.deviceId == deviceId) {
         Node *temp = head;
         head = head->next;
+        if (head == nullptr) {
+            tail = nullptr;
+        }
         delete temp;
+        count--;
         return true;
-    }
-    //Case3: In mid or end
-    else{
+    } else {
         Node *prev = nullptr;
         Node *temp = head;
-        while(temp != nullptr && temp->data.deviceId != deviceId){
+        while (temp != nullptr && temp->data.deviceId != deviceId) {
             prev = temp;
             temp = temp->next;
         }
-        if(temp == nullptr)
+        if (temp == nullptr)
             return false;
+
         prev->next = temp->next;
+        if (temp == tail) {
+            tail = prev;
+        }
         delete temp;
+        count--;
         return true;
     }
-
 }
 
-// TODO [Member 3]: print all records (Device ID | Date | Result | Notes).
-// If empty print: "Calibration history is empty."
+bool CalibrationHistory::searchByDeviceId(int deviceId, CalibrationRecord& foundRecord) const {
+    Node *temp = head;
+    while (temp != nullptr) {
+        if (temp->data.deviceId == deviceId) {
+            foundRecord = temp->data;
+            return true;
+        }
+        temp = temp->next;
+    }
+    return false;
+}
+
 void CalibrationHistory::displayAll() const {
-    if(head == nullptr){
+    if (head == nullptr) {
         cout << "Calibration history is empty. \n";
         return;
     }
     Node *temp = head;
-    while(temp != nullptr){
+    while (temp != nullptr) {
         cout << "Date of calibration " << temp->data.date << endl;
         cout << "Device ID " << temp->data.deviceId << endl;
         cout << "Device result " << temp->data.result << endl;
@@ -86,22 +94,39 @@ void CalibrationHistory::displayAll() const {
     }
 }
 
-// TODO [Member 3]: print only records matching deviceId.
-// If none found print: "No history found for this device."
 void CalibrationHistory::displayByDeviceId(int deviceId) const {
     Node *temp = head;
     bool found = false;
-    while(temp != nullptr){
-        if(temp->data.deviceId == deviceId){
+    while (temp != nullptr) {
+        if (temp->data.deviceId == deviceId) {
             cout << "Date of calibration " << temp->data.date << endl;
             cout << "Device ID " << temp->data.deviceId << endl;
             cout << "Device result " << temp->data.result << endl;
             cout << "Notes " << temp->data.notes << endl;
             found = true;
         }
-    temp = temp->next;
+        temp = temp->next;
     }
-    if(! found)
-        cout << "No history found for this device.";
+    if (!found)
+        cout << "No history found for this device.\n";
+}
 
+void CalibrationHistory::sortByDeviceId() {
+    if (head == nullptr || head->next == nullptr) {
+        return;
+    }
+    bool swapped;
+    do {
+        swapped = false;
+        Node *current = head;
+        while (current->next != nullptr) {
+            if (current->data.deviceId > current->next->data.deviceId) {
+                CalibrationRecord temp = current->data;
+                current->data = current->next->data;
+                current->next->data = temp;
+                swapped = true;
+            }
+            current = current->next;
+        }
+    } while (swapped);
 }

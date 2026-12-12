@@ -2,37 +2,100 @@
 #include <iostream>
 using namespace std;
 
-DeviceQueue::DeviceQueue() : frontNode(nullptr), rearNode(nullptr) {}
-
-// TODO [Member 2]: free every node (dequeue until empty).
-DeviceQueue::~DeviceQueue() {
+DeviceQueue::DeviceQueue() {
+    deviceFront = -1;
+    deviceRear = -1;
 }
 
-// TODO [Member 2]: return true if the queue has no elements.
 bool DeviceQueue::isEmpty() const {
+    return deviceFront == -1;
+}
+
+bool DeviceQueue::isFull() const {
+    return (deviceRear + 1) % maxDevices == deviceFront;
+}
+
+int DeviceQueue::size() const {
+    if (isEmpty())
+        return 0;
+    return (deviceRear - deviceFront + maxDevices) % maxDevices + 1;
+}
+
+void DeviceQueue::enqueue(const Device& device) {
+    if (isFull()) {
+        cout << "Queue is full." << endl;
+        return;
+    }
+
+    if (isEmpty())
+        deviceFront = 0;
+
+    deviceRear = (deviceRear + 1) % maxDevices;
+    deviceQueue[deviceRear] = device;
+
+    cout << "Device added successfully." << endl;
+}
+
+bool DeviceQueue::dequeue(Device& removedDevice) {
+    if (isEmpty()) {
+        cout << "Queue is empty." << endl;
+        return false;
+    }
+
+    removedDevice = deviceQueue[deviceFront];
+    cout << "Removed Device: "
+         << removedDevice.id << " - "
+         << removedDevice.name << endl;
+
+    if (deviceFront == deviceRear) {
+        deviceFront = -1;
+        deviceRear = -1;
+    } else {
+        deviceFront = (deviceFront + 1) % maxDevices;
+    }
     return true;
 }
 
-// TODO [Member 2]: add a device at the rear. Expected: O(1)
-void DeviceQueue::enqueue(const Device& device) {
-    (void)device;
-}
-
-// TODO [Member 2]: remove the front device, copy it into removedDevice,
-// return false if empty. Don't forget to reset rearNode when queue becomes empty.
-bool DeviceQueue::dequeue(Device& removedDevice) {
-    (void)removedDevice;
-    return false;
-}
-
-// TODO [Member 2]: copy the front device into nextDevice WITHOUT removing it,
-// return false if empty.
 bool DeviceQueue::front(Device& nextDevice) const {
-    (void)nextDevice;
+    if (isEmpty()) {
+        cout << "Queue is empty." << endl;
+        return false;
+    }
+
+    nextDevice = deviceQueue[deviceFront];
+    return true;
+}
+
+bool DeviceQueue::contains(int deviceId) const {
+    if (isEmpty())
+        return false;
+
+    int i = deviceFront;
+    while (true) {
+        if (deviceQueue[i].id == deviceId)
+            return true;
+        if (i == deviceRear)
+            break;
+        i = (i + 1) % maxDevices;
+    }
     return false;
 }
 
-// TODO [Member 2]: print devices from front to rear (ID | name | department).
-// If empty print: "Waiting queue is empty."
 void DeviceQueue::display() const {
+    if (isEmpty()) {
+        cout << "No devices waiting for calibration." << endl;
+        return;
+    }
+
+    int i = deviceFront;
+    while (true) {
+        cout << "Department: " << deviceQueue[i].department
+             << " | Name: " << deviceQueue[i].name
+             << " | ID: " << deviceQueue[i].id << endl;
+
+        if (i == deviceRear)
+            break;
+
+        i = (i + 1) % maxDevices;
+    }
 }

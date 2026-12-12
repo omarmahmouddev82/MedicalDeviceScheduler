@@ -10,6 +10,7 @@ private:
         explicit Node(const CalibrationRecord& value) : data(value), next(nullptr) {}
     };
     Node* topNode;
+    int count;
 
 public:
     Stack();
@@ -18,6 +19,7 @@ public:
     Stack& operator=(const Stack&) = delete;
 
     bool isEmpty() const;
+    int size() const;
     void push(const CalibrationRecord& record);
     bool pop(CalibrationRecord& removedRecord);
     bool peek(CalibrationRecord& topRecord) const;
