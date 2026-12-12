@@ -1,43 +1,153 @@
 # Medical Device Calibration Scheduler
 
-A C++17 Data Structures team project featuring both a **Console Application** and a **Live Web Dashboard** powered by an embedded C++ HTTP server (`cpp-httplib`).
+CS212 Data Structures team project (idea 120). A C++17 application that manages the calibration workflow of medical devices, available as a **menu-driven console application** and as an optional **local web dashboard** (embedded C++ HTTP server + HTML/CSS page, opened in Chrome).
 
-## Data Structures & Algorithms
-- **Binary Search Tree (BST):** Stores, searches, updates, deletes, and traverses (`InOrder` & `PreOrder`) registered devices by ID.
-- **Circular Array Queue:** Manages devices waiting for calibration in FIFO order.
-- **Stack:** Stores recent calibration results in LIFO order.
-- **Singly Linked List:** Stores full calibration history with search, delete, and **Bubble Sort by Device ID (R6)**.
+All four data structures are implemented manually with nodes/arrays and pointers. No `std::stack`, `std::queue`, `std::list`, `std::map` or ready-made tree is used for them.
 
-## How the System Works
-1. **Register Device:** Inserted into the **BST** (unique lookup by ID).
-2. **Add to Waiting Queue:** Validated against the BST, then **enqueued** into the Circular Array Queue.
-3. **Start Calibration:** Next waiting device is **dequeued** (FIFO).
-4. **Record Result:** Calibration report is **pushed** onto the Stack (LIFO) and **inserted** into the Linked List history.
-5. **View & Sort History:** View latest results from the Stack, or search/delete/sort the full history in the Linked List.
+## Data structures and algorithms
 
-## Team Split
-| Member | Name | Branch | Files | Responsibility |
+| Structure | Class | Role in the system | Main operations | Time |
 |---|---|---|---|---|
-| 1 | Mohamed | `feature/stack` | `Stack.hpp`, `Stack.cpp` | Stack (LIFO recent results) |
-| 2 | Jana | `feature/queue` | `Queue.hpp`, `Queue.cpp` | Circular Array Queue (FIFO waiting list) |
-| 3 | Mustafa | `feature/linkedlist` | `LinkedList.hpp`, `LinkedList.cpp` | Linked List (history, search, delete, Bubble Sort) |
-| 4 | Malak | `feature/bst` | `BST.hpp`, `BST.cpp` | Binary Search Tree (CRUD & traversals) |
-| 5 | Omar | `master` | `main.cpp`, `Device.hpp`, `server.cpp`, `web/` | System integration, input validation, Web Dashboard |
+| Binary Search Tree | `DeviceBST` | Registered devices, lookup by unique ID | insert, search, update, remove, in-order, pre-order, size | O(h): O(log n) average, O(n) worst case (the tree is not self-balancing) |
+| Queue (FIFO) | `DeviceQueue` | Devices waiting for calibration | enqueue, dequeue, front, contains, size | O(1), `contains` O(n) |
+| Stack (LIFO) | `Stack` | Recent calibration results | push, pop, peek, size | O(1) |
+| Linked List | `CalibrationHistory` | Full calibration history | insert, search, delete, traverse, size, sort | search O(n), Bubble Sort O(n^2) |
 
-## Project Structure
-- `include/`: Shared data models (`Device.hpp`), header contracts (`BST.hpp`, `Queue.hpp`, `Stack.hpp`, `LinkedList.hpp`), and `httplib.h`.
-- `src/`: C++ implementations, console entry point (`main.cpp`), and local HTTP server (`server.cpp`).
-- `web/`: Frontend dashboard (`index.html`, `style.css`) communicating with the C++ backend via REST endpoints.
-- `tests/`: Unit test entry point.
+**Searching / sorting (requirement R6):** linear search in the history list, and Bubble Sort of the history (Linked List). The choice is explained in the project report.
+
+## How the system works
+1. **Register device:** inserted into the BST (IDs are unique, duplicates are rejected).
+2. **Add to waiting queue:** the device must exist in the BST, then it is enqueued.
+3. **Start calibration:** the next waiting device is dequeued (FIFO).
+4. **Record result:** the result is pushed onto the Stack (latest first) and inserted into the Linked List (full history).
+5. **View, search, sort:** recent results from the Stack, history search/sort from the Linked List, devices in in-order or pre-order from the BST.
+
+## Requirements map (CS212 project guide)
+| Req | What | Where |
+|---|---|---|
+| R1 | Manual implementation, no STL replacements | all `src/*.cpp` structure files |
+| R2 | Stack: push, pop, peek, isEmpty, size | `Stack.hpp / Stack.cpp` |
+| R3 | Queue: enqueue, dequeue, front, isEmpty, size | `Queue.hpp / Queue.cpp` |
+| R4 | Linked List: insert, delete, search, traverse | `LinkedList.hpp / LinkedList.cpp` |
+| R5 | BST: insert, delete, search, in-order, pre-order | `BST.hpp / BST.cpp` |
+| R6 | Search and sort algorithm | `LinkedList.cpp` |
+| R7-R9 | Menu, validation, integration | `main.cpp` (console), `server.cpp` + `web/` (dashboard) |
+| R10 | Tests and Big-O | `tests/test.cpp` and the report |
+
+## Team
+| Member | Name | Branch | Files | Job |
+|---|---|---|---|---|
+| 1 | Mohamed | `feature/stack` | `Stack.hpp`, `Stack.cpp` | Stack |
+| 2 | Jana | `feature/queue` | `Queue.hpp`, `Queue.cpp` | Queue |
+| 3 | Mustafa | `feature/linkedlist` | `LinkedList.hpp`, `LinkedList.cpp` | Linked List, search and sort |
+| 4 | Malak | `feature/bst` | `BST.hpp`, `BST.cpp` | Binary Search Tree |
+| 5 | Omar | `master` | `main.cpp`, `Device.hpp`, `server.cpp`, `web/`, `tests/` | Integration, input validation, web dashboard |
+
+## Project structure
+```text
+MedicalDeviceScheduler/
+  include/     Device.hpp, Stack.hpp, Queue.hpp, LinkedList.hpp, BST.hpp, httplib.h (third-party)
+  src/         Stack.cpp, Queue.cpp, LinkedList.cpp, BST.cpp, main.cpp (console), server.cpp (web server)
+  web/         index.html, style.css (dashboard, talks to server.cpp through REST endpoints)
+  tests/       test.cpp (separate main, not part of the app build)
+  Report/      project report (PDF or DOCX)
+  Screenshots/ labeled screenshots used in the report
+  .vscode/     shared VS Code tasks
+```
+
+## How to read this project
+1. Read the `.hpp` files in `include/` first: they are the contract (function names, parameters, return types).
+2. Read `src/main.cpp` (console flow) and `src/server.cpp` (web endpoints) to see how the four structures work together.
+3. Read the `.cpp` of each structure.
 
 ## Requirements
-- A C++17 compiler (`g++`, e.g., MinGW-w64 on Windows).
-- Google Chrome (or any modern browser) for the Web Dashboard mode.
+- A C++17 compiler available as `g++` in the terminal.
+  - **Windows:** MinGW-w64.
+  - **macOS:** `xcode-select --install` (provides `g++` through Apple clang).
+  - **Linux:** `sudo apt install g++`.
+- Google Chrome (or any modern browser) for the web dashboard.
 
-## Build & Run
+```bash
+g++ --version
+```
 
-### Option 1: Console Application (`main.cpp`)
-From the `src/` directory:
+## Build and run
+Run the commands from the `src/` directory.
+
+### 1. Console application (main deliverable)
+
+**Windows (PowerShell)**
 ```powershell
-g++ -std=c++17 main.cpp BST.cpp Queue.cpp Stack.cpp LinkedList.cpp -I../include -o main.exe
+g++ -std=c++17 -Wall -Wextra main.cpp BST.cpp Queue.cpp Stack.cpp LinkedList.cpp -I../include -o main.exe
 .\main.exe
+```
+
+**macOS / Linux**
+```bash
+g++ -std=c++17 -Wall -Wextra main.cpp BST.cpp Queue.cpp Stack.cpp LinkedList.cpp -I../include -o main
+./main
+```
+
+### 2. Web dashboard (optional)
+
+**Windows (PowerShell)**
+```powershell
+g++ -std=c++17 -D_WIN32_WINNT=0x0A00 server.cpp BST.cpp Queue.cpp Stack.cpp LinkedList.cpp -I../include -lws2_32 -o server.exe
+.\server.exe
+```
+
+**macOS / Linux**
+```bash
+g++ -std=c++17 -pthread server.cpp BST.cpp Queue.cpp Stack.cpp LinkedList.cpp -I../include -o server
+./server
+```
+
+Then open Chrome at `http://localhost:8080`. The dashboard and the console application use the same data structure classes. If the dashboard does not run on your machine, the console application is complete on its own.
+
+Compiled files (`*.exe`, `main`, `server`) are not committed to the repository.
+
+## Tests
+`tests/test.cpp` has its own `main()`, so it is built separately and without `main.cpp` / `server.cpp`. Run from the project root:
+
+**Windows (PowerShell)**
+```powershell
+g++ -std=c++17 -Wall -Wextra -Iinclude tests/test.cpp src/Stack.cpp src/Queue.cpp src/LinkedList.cpp src/BST.cpp -o tests.exe
+.\tests.exe
+```
+
+**macOS / Linux**
+```bash
+g++ -std=c++17 -Wall -Wextra -Iinclude tests/test.cpp src/Stack.cpp src/Queue.cpp src/LinkedList.cpp src/BST.cpp -o tests
+./tests
+```
+
+## Team collaboration contract
+- Public declarations in every `.hpp` are locked. Changing a function name, parameter or return type needs agreement from all members.
+- Each member implements their structure in its matching `.cpp`. The `private` section of your own header is yours to extend.
+- `Device.hpp` is shared by all members; do not edit it independently.
+- `main.cpp` and `server.cpp` are the integration points, maintained by Member 5 on `master`.
+
+## Git workflow
+- Pull before you start: `git pull`.
+- Each member works on their own branch (`feature/*`) and merges into `master` only when it compiles and the tests pass.
+- Only edit your own files.
+
+## Known limitations
+- Data lives in memory only; it is lost when the program closes.
+- The BST is not self-balancing, so a sorted insertion order gives O(n) operations.
+- The web server is for local use (`localhost`) only.
+
+## Current status
+- [x] Stack
+- [x] Queue
+- [x] Linked List, search and sort
+- [x] Console integration and input validation
+- [x] Local web server and Chrome dashboard
+- [ ] BST final implementation merged into `master`
+- [ ] Tests passing for all four structures
+- [ ] Project report
+- [ ] Screenshots
+
+## AI assistance and third-party code
+- AI assistants (Claude by Anthropic and others) were used for parts of the project structure, starter tests and implementation drafts. The team reviewed, compiled and tested the code, and every member is responsible for understanding and explaining their own part. This follows the academic-integrity note in the CS212 project guide.
+- `include/httplib.h` is the third-party single-header library [cpp-httplib](https://github.com/yhirose/cpp-httplib) (MIT license), used only for the web dashboard's HTTP server. It is not used to implement any of the four data structures.
