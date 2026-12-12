@@ -1,4 +1,3 @@
-// Owner: Member 5 (Integration - menu, input handling, connecting all structures)
 #include <iostream>
 #include "Device.hpp"
 #include "Stack.hpp"
@@ -35,21 +34,29 @@ int main() {
 
         if (choice == 1) {
             // TODO [Member 5]: read id/name/department -> devices.insert(); report success or duplicate ID.
-        } else if (choice == 2) {
+        } 
+        else if (choice == 2) {
             // TODO [Member 5]: read id -> devices.search(); print the device or "Device not found."
-        } else if (choice == 3) {
+        } 
+        else if (choice == 3) {
             // TODO [Member 5]: read id -> must exist in BST -> waitingQueue.enqueue().
-        } else if (choice == 4) {
+        } 
+        else if (choice == 4) {
             // TODO [Member 5]: waitingQueue.display()
-        } else if (choice == 5) {
+        } 
+        else if (choice == 5) {
             // TODO [Member 5]: waitingQueue.dequeue() -> print which device calibration started, or "No devices are waiting."
-        } else if (choice == 6) {
+        } 
+        else if (choice == 6) {
             // TODO [Member 5]: read CalibrationRecord -> recentResults.push() AND history.insert().
-        } else if (choice == 7) {
+        } 
+        else if (choice == 7) {
             // TODO [Member 5]: recentResults.display()
-        } else if (choice == 8) {
+        } 
+        else if (choice == 8) {
             // TODO [Member 5]: history.displayAll()
-        } else if (choice != 0) {
+        } 
+        else if (choice != 0) {
             // TODO [Member 5]: print "Unknown option."
         }
     } while (choice != 0);

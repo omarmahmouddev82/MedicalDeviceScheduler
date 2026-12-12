@@ -1,32 +1,37 @@
 {
-  "version": "2.0.0",
-  "tasks": [
-    {
-      "label": "Build MedicalDeviceScheduler",
-      "type": "shell",
-      "command": "g++",
-      "args": [
-        "-std=c++17",
-        "-Wall",
-        "-Wextra",
-        "-Iinclude",
-        "src/main.cpp",
-        "src/Stack.cpp",
-        "src/Queue.cpp",
-        "src/LinkedList.cpp",
-        "src/BST.cpp",
-        "-o",
-        "build/MedicalDeviceScheduler.exe"
-      ],
-      "group": { "kind": "build", "isDefault": true },
-      "problemMatcher": ["$gcc"]
-    },
-    {
-      "label": "Run MedicalDeviceScheduler",
-      "type": "shell",
-      "command": "${workspaceFolder}/build/MedicalDeviceScheduler.exe",
-      "dependsOn": "Build MedicalDeviceScheduler",
-      "problemMatcher": []
-    }
-  ]
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Build MedicalDeviceScheduler",
+            "type": "shell",
+            "command": "g++",
+            "args": [
+                "-std=c++17",
+                "-Wall",
+                "-Wextra",
+                "-Iinclude",
+                "src/main.cpp",
+                "src/Stack.cpp",
+                "src/Queue.cpp",
+                "src/LinkedList.cpp",
+                "src/BST.cpp",
+                "-o",
+                "build/MedicalDeviceScheduler.exe"
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": [
+                "$gcc"
+            ]
+        },
+        {
+            "label": "Run MedicalDeviceScheduler",
+            "type": "shell",
+            "command": "${workspaceFolder}/build/MedicalDeviceScheduler.exe",
+            "dependsOn": "Build MedicalDeviceScheduler",
+            "problemMatcher": []
+        }
+    ]
 }

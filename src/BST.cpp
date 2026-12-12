@@ -1,4 +1,3 @@
-// Owner: Member 4 (Binary Search Tree - device lookup by ID)
 #include "BST.hpp"
 #include <iostream>
 using namespace std;

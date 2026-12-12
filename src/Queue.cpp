@@ -1,4 +1,3 @@
-// Owner: Member 2 (Queue - FIFO, devices waiting for calibration)
 #include "Queue.hpp"
 #include <iostream>
 using namespace std;
