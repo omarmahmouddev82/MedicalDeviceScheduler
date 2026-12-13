@@ -20,7 +20,8 @@ All four data structures are implemented manually with nodes/arrays and pointers
 2. **Add to waiting queue:** the device must exist in the BST, then it is enqueued.
 3. **Start calibration:** the next waiting device is dequeued (FIFO).
 4. **Record result:** the result is pushed onto the Stack (latest first) and inserted into the Linked List (full history).
-5. **View, search, sort:** recent results from the Stack, history search/sort from the Linked List, devices in in-order or pre-order from the BST.
+5. **Review latest result:** the result is popped from the Stack; if it is "Failed", the device returns to the waiting queue for recalibration.
+6. **View, search, sort:** recent results from the Stack, history search/sort from the Linked List, devices in in-order or pre-order from the BST.
 
 ## Requirements map (CS212 project guide)
 | Req | What | Where |
@@ -135,6 +136,22 @@ Then open Chrome at `http://localhost:8080`. The dashboard and the console appli
 
 Compiled files (`*.exe`, `main`, `server`) are not committed to the repository.
 
+## Using the console menu
+Type the option number and press Enter. A typical run is `1` -> `6` -> `8` -> `9` -> `13`.
+
+| Option | Action |
+|---|---|
+| 1 - 5 | Register, search, update, delete and display devices |
+| 6 - 8 | Add a device to the waiting queue, view the queue, start the next calibration |
+| 9 | Record a calibration result (date as `YYYY-MM-DD`, result `1` = Passed or `2` = Failed) |
+| 10 | View recent results, latest first |
+| 11 - 12 | Display, search, delete and sort the calibration history |
+| 13 | Review the latest result; a failed device returns to the waiting queue |
+| 14 | Full report of one device: details, waiting status and calibration history |
+| 0 | Exit |
+
+A device that is in the waiting queue cannot be updated or deleted until its calibration starts.
+
 ## Tests
 `tests/test.cpp` has its own `main()`, so it is built separately and without `main.cpp` / `server.cpp`. Run from the project root:
 
@@ -149,6 +166,57 @@ g++ -std=c++17 -Wall -Wextra -Iinclude tests/test.cpp src/Stack.cpp src/Queue.cp
 g++ -std=c++17 -Wall -Wextra -Iinclude tests/test.cpp src/Stack.cpp src/Queue.cpp src/LinkedList.cpp src/BST.cpp -o tests
 ./tests
 ```
+
+## Screenshots & Execution Demo
+All images are in [`Screenshots/`](Screenshots/).
+
+**1. Main menu, registering device 101 (BST insert)**
+
+![Main menu, registering device 101 (BST insert)](Screenshots/Console_Main_Menu_And_Register.png)
+
+**2. Option 5: device count, in-order and pre-order traversals**
+
+![Option 5: device count, in-order and pre-order traversals](Screenshots/Console_BST_Display_Traversals.png)
+
+**3. Option 7: waiting queue in FIFO order**
+
+![Option 7: waiting queue in FIFO order](Screenshots/Console_Queue_View.png)
+
+**4. Option 8: the front device is dequeued and its calibration starts**
+
+![Option 8: the front device is dequeued and its calibration starts](Screenshots/Console_Queue_Start_Calibration.png)
+
+**5. Option 9: a "Failed" result is recorded (Stack push + Linked List insert)**
+
+![Option 9: a "Failed" result is recorded (Stack push + Linked List insert)](Screenshots/Console_Record_Calibration_Result.png)
+
+**6. Option 13: the latest result is popped and the failed device returns to the queue**
+
+![Option 13: the latest result is popped and the failed device returns to the queue](Screenshots/Console_Stack_Pop_Failed_Return.png)
+
+**7. Option 14: device details, waiting status and calibration history**
+
+![Option 14: device details, waiting status and calibration history](Screenshots/Console_Device_Full_Report.png)
+
+**8. Option 12: calibration history sorted by device ID (Bubble Sort)**
+
+![Option 12: calibration history sorted by device ID (Bubble Sort)](Screenshots/Console_Bubble_Sort_History.png)
+
+**9. Unit tests, part 1: BST, Queue and Stack**
+
+![Unit tests, part 1: BST, Queue and Stack](Screenshots/Tests_Part1_BST_Queue_Stack.png)
+
+**10. Unit tests, part 2: Linked List and integration, 51 passed, 0 failed**
+
+![Unit tests, part 2: Linked List and integration, 51 passed, 0 failed](Screenshots/Tests_Part2_LinkedList_Integration_Pass.png)
+
+**11. Web dashboard: two devices registered and waiting in the queue**
+
+![Web dashboard: two devices registered and waiting in the queue](Screenshots/Web_Dashboard_Main.png)
+
+**12. Web dashboard: after a calibration result is saved**
+
+![Web dashboard: after a calibration result is saved](Screenshots/Web_Dashboard_Results.png)
 
 ## Team collaboration contract
 - Public declarations in every `.hpp` are locked. Changing a function name, parameter or return type needs agreement from all members.
@@ -173,9 +241,9 @@ g++ -std=c++17 -Wall -Wextra -Iinclude tests/test.cpp src/Stack.cpp src/Queue.cp
 - [x] Console integration and input validation
 - [x] Local web server and Chrome dashboard
 - [x] BST final implementation merged into `master`
-- [ ] Tests passing for all four structures
-- [ ] Project report
-- [ ] Screenshots
+- [x] Tests passing for all four structures
+- [x] Project report
+- [x] Screenshots
 
 ## Third-party libraries
 - `include/httplib.h` is the third-party single-header library [cpp-httplib](https://github.com/yhirose/cpp-httplib) (MIT license), used only for the web dashboard's HTTP server. It is not used to implement any of the four data structures.

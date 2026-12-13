@@ -15,3 +15,6 @@
 
 # Visual Studio
 .vs/
+
+# Word lock files created while the report is open
+~$*

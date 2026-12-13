@@ -34,6 +34,20 @@ string escapeJson(const string& s) {
     return out;
 }
 
+// Reads a positive integer "id" parameter. On failure it sends a JSON error and returns false.
+bool readId(const httplib::Request& req, httplib::Response& res, int& id) {
+    string text = req.get_param_value("id");
+    try {
+        size_t used = 0;
+        id = stoi(text, &used);
+        if (used == text.length() && id > 0) return true;
+    } catch (...) {
+        // not a number, or too big for int
+    }
+    res.set_content("{\"ok\":false,\"msg\":\"Invalid Device ID.\"}", "application/json");
+    return false;
+}
+
 int main() {
     DeviceBST devices;
     DeviceQueue waitingQueue;
@@ -83,7 +97,7 @@ int main() {
             return;
         }
         Device d;
-        d.id = stoi(req.get_param_value("id"));
+        if (!readId(req, res, d.id)) return;
         d.name = req.get_param_value("name");
         d.department = req.get_param_value("dept");
 
@@ -100,7 +114,8 @@ int main() {
             res.set_content("{\"ok\":false,\"msg\":\"Enter Device ID\"}", "application/json");
             return;
         }
-        int id = stoi(req.get_param_value("id"));
+        int id;
+        if (!readId(req, res, id)) return;
         Device found;
         if (devices.search(id, found)) {
             string msg = "Found: " + found.name + " (" + found.department + ")";
@@ -112,8 +127,11 @@ int main() {
 
     // 5. حذف جهاز من BST
     svr.Post("/api/device/delete", [&](const httplib::Request& req, httplib::Response& res) {
-        int id = stoi(req.get_param_value("id"));
-        if (devices.remove(id)) {
+        int id;
+        if (!readId(req, res, id)) return;
+        if (waitingQueue.contains(id)) {
+            res.set_content("{\"ok\":false,\"msg\":\"Device is in the waiting queue. Start its calibration first.\"}", "application/json");
+        } else if (devices.remove(id)) {
             res.set_content("{\"ok\":true,\"msg\":\"Device deleted from BST.\"}", "application/json");
         } else {
             res.set_content("{\"ok\":false,\"msg\":\"Device not found.\"}", "application/json");
@@ -122,12 +140,15 @@ int main() {
 
     // 6. إضافة جهاز لطابور المعايرة (Queue - Enqueue)
     svr.Post("/api/queue/enqueue", [&](const httplib::Request& req, httplib::Response& res) {
-        int id = stoi(req.get_param_value("id"));
+        int id;
+        if (!readId(req, res, id)) return;
         Device found;
         if (!devices.search(id, found)) {
             res.set_content("{\"ok\":false,\"msg\":\"Device must be registered in BST first.\"}", "application/json");
         } else if (waitingQueue.contains(id)) {
             res.set_content("{\"ok\":false,\"msg\":\"Device is already in the waiting queue.\"}", "application/json");
+        } else if (waitingQueue.isFull()) {
+            res.set_content("{\"ok\":false,\"msg\":\"Waiting queue is full.\"}", "application/json");
         } else {
             waitingQueue.enqueue(found);
             res.set_content("{\"ok\":true,\"msg\":\"Device added to calibration queue.\"}", "application/json");
@@ -148,7 +169,7 @@ int main() {
     // 8. تسجيل نتيجة المعايرة (Stack Push + LinkedList Insert)
     svr.Post("/api/calibration/record", [&](const httplib::Request& req, httplib::Response& res) {
         CalibrationRecord rec;
-        rec.deviceId = stoi(req.get_param_value("id"));
+        if (!readId(req, res, rec.deviceId)) return;
         Device found;
         if (!devices.search(rec.deviceId, found)) {
             res.set_content("{\"ok\":false,\"msg\":\"Device ID not found in BST.\"}", "application/json");
