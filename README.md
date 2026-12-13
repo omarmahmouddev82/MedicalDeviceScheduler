@@ -34,6 +34,35 @@ All four data structures are implemented manually with nodes/arrays and pointers
 | R7-R9 | Menu, validation, integration | `main.cpp` (console), `server.cpp` + `web/` (dashboard) |
 | R10 | Tests and Big-O | `tests/test.cpp` and the report |
 
+## 📸 Screenshots & Execution Demo
+
+### 1. Automated Unit & Integration Tests (51/51 Passed)
+| BST, Circular Queue & Stack Tests | Linked List, Bubble Sort & Integration Tests |
+| :---: | :---: |
+| ![Tests Part 1](Screenshots/Tests_Part1_BST_Queue_Stack.png) | ![Tests Part 2](Screenshots/Tests_Part2_LinkedList_Integration_Pass.png) |
+
+### 2. Console Application Workflow
+| Main Menu & Device Registration (BST) | BST InOrder & PreOrder Traversals |
+| :---: | :---: |
+| ![Main Menu](Screenshots/Console_Main_Menu_And_Register.png) | ![BST Traversals](Screenshots/Console_BST_Display_Traversals.png) |
+
+| Waiting Queue Display (FIFO) | Start Next Calibration (Dequeue) |
+| :---: | :---: |
+| ![Queue View](Screenshots/Console_Queue_View.png) | ![Queue Dequeue](Screenshots/Console_Queue_Start_Calibration.png) |
+
+| Record Calibration Result (Stack + List) | Device Full Report (BST + Queue + List) |
+| :---: | :---: |
+| ![Record Result](Screenshots/Console_Record_Calibration_Result.png) | ![Device Report](Screenshots/Console_Device_Full_Report.png) |
+
+| Review & Auto-Requeue Failed Device (Stack Pop) | Sort Calibration History (Bubble Sort) |
+| :---: | :---: |
+| ![Stack Pop](Screenshots/Console_Stack_Pop_Failed_Return.png) | ![Bubble Sort](Screenshots/Console_Bubble_Sort_History.png) |
+
+### 3. Local C++ Web Dashboard (`http://localhost:8080`)
+| Device Registry & Queue Overview | Live Calibration Results & Counters |
+| :---: | :---: |
+| ![Web Dashboard Main](Screenshots/Web_Dashboard_Main.png) | ![Web Dashboard Results](Screenshots/Web_Dashboard_Results.png) |
+
 ## Team
 | Member | Name | Branch | Files | Job |
 |---|---|---|---|---|
