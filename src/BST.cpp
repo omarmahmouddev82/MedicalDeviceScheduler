@@ -2,88 +2,151 @@
 #include <iostream>
 using namespace std;
 
-DeviceBST::DeviceBST() : root(nullptr) {}
+DeviceBST::DeviceBST() : root(nullptr), count(0) {}
 
-// TODO [Member 4]: call destroy(root).
 DeviceBST::~DeviceBST() {
+    destroy(root);
 }
 
-// TODO [Member 4]: recursive post-order delete of all nodes.
 void DeviceBST::destroy(Node* current) {
-    (void)current;
+    if (current == nullptr)
+        return;
+
+    destroy(current->left);
+    destroy(current->right);
+    delete current;
 }
 
-// TODO [Member 4]: recursive insert by device.id (smaller -> left, bigger -> right).
-// Return the (possibly new) subtree root.
 DeviceBST::Node* DeviceBST::insertNode(Node* current, const Device& device) {
-    (void)current;
-    (void)device;
-    return nullptr;
+    if (current == nullptr)
+        return new Node(device);
+
+    if (device.id < current->data.id)
+        current->left = insertNode(current->left, device);
+    else
+        current->right = insertNode(current->right, device);
+    return current;
 }
 
-// TODO [Member 4]: public insert. Return false if the ID already exists.
 bool DeviceBST::insert(const Device& device) {
-    (void)device;
-    return false;
+    if (searchNode(root, device.id) != nullptr)
+        return false;
+
+    root = insertNode(root, device);
+    count++;
+    return true;
 }
 
-// TODO [Member 4]: recursive search by id. Return the node or nullptr.
 DeviceBST::Node* DeviceBST::searchNode(Node* current, int id) const {
-    (void)current;
-    (void)id;
-    return nullptr;
+    if (current == nullptr)
+        return nullptr;
+    if (current->data.id == id)
+        return current;
+    if (id > current->data.id)
+        return searchNode(current->right, id);
+    else
+        return searchNode(current->left, id);
 }
 
-// TODO [Member 4]: public search. Copy the device into foundDevice, return false if not found.
 bool DeviceBST::search(int id, Device& foundDevice) const {
-    (void)id;
-    (void)foundDevice;
-    return false;
+    Node* target = searchNode(root, id);
+    if (target == nullptr)
+        return false;
+
+    foundDevice = target->data;
+    return true;
 }
 
-// TODO [Member 4]: return the leftmost node of the subtree (used by delete).
+bool DeviceBST::update(int id, const string& newName, const string& newDepartment) {
+    Node* target = searchNode(root, id);
+    if (target == nullptr)
+        return false;
+
+    target->data.name = newName;
+    target->data.department = newDepartment;
+    return true;
+}
+
 DeviceBST::Node* DeviceBST::findMin(Node* current) const {
-    (void)current;
-    return nullptr;
+    while (current != nullptr && current->left != nullptr)
+        current = current->left;
+    return current;
 }
 
-// TODO [Member 4]: recursive delete handling 3 cases:
-// no child / one child / two children (use in-order successor).
 DeviceBST::Node* DeviceBST::deleteNode(Node* current, int id) {
-    (void)current;
-    (void)id;
-    return nullptr;
+    if (current == nullptr)
+        return current;
+
+    if (id < current->data.id)
+        current->left = deleteNode(current->left, id);
+    else
+        if (id > current->data.id)
+            current->right = deleteNode(current->right, id);
+        else {
+            if (current->left == nullptr) {
+                Node* temp = current->right;
+                delete current;
+                return temp;
+            }
+            else
+                if (current->right == nullptr) {
+                    Node* temp = current->left;
+                    delete current;
+                    return temp;
+                }
+            Node* succ = findMin(current->right);
+            current->data = succ->data;
+            current->right = deleteNode(current->right, succ->data.id);
+        }
+    return current;
 }
 
-// TODO [Member 4]: public remove. Return false if the ID doesn't exist.
 bool DeviceBST::remove(int id) {
-    (void)id;
-    return false;
+    if (searchNode(root, id) == nullptr)
+        return false;
+
+    root = deleteNode(root, id);
+    count--;
+    return true;
 }
 
-// TODO [Member 4]: recursive in-order traversal printing (ID | name | department).
 void DeviceBST::inorder(Node* current) const {
-    (void)current;
+    if (!current)
+        return;
+
+    inorder(current->left);
+    cout << "ID:" << current->data.id << "\t NAME:" << current->data.name << "\t dept:" << current->data.department << "\n";
+    inorder(current->right);
 }
 
-// TODO [Member 4]: if tree is empty print "No devices registered.", else call inorder(root).
 void DeviceBST::displayInOrder() const {
+    if (isEmpty()) {
+        cout << "No devices registered.\n";
+        return;
+    }
+    inorder(root);
 }
 
+void DeviceBST::preorder(Node* current) const {
+    if (current == nullptr)
+        return;
+    cout << "ID:" << current->data.id << "\t NAME:" << current->data.name << "\t dept:" << current->data.department << "\n";
+    preorder(current->left);
+    preorder(current->right);
+}
+
+void DeviceBST::displayPreOrder() const {
+    if (isEmpty()) {
+        cout << "No devices registered.\n";
+        return;
+    }
+    preorder(root);
+}
 
 bool DeviceBST::isEmpty() const {
     return root == nullptr;
 }
 
-bool DeviceBST::update(int id, const string& newName, const string& newDepartment) {
-    (void)id; (void)newName; (void)newDepartment;
-    return false;
-}
-
-void DeviceBST::preorder(Node* current) const {
-    (void)current;
-}
-
-void DeviceBST::displayPreOrder() const {
-    preorder(root);
+int DeviceBST::size() const {
+    return count;
 }

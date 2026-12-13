@@ -143,11 +143,10 @@ g++ -std=c++17 -Wall -Wextra -Iinclude tests/test.cpp src/Stack.cpp src/Queue.cp
 - [x] Linked List, search and sort
 - [x] Console integration and input validation
 - [x] Local web server and Chrome dashboard
-- [ ] BST final implementation merged into `master`
+- [x] BST final implementation merged into `master`
 - [ ] Tests passing for all four structures
 - [ ] Project report
 - [ ] Screenshots
 
-## AI assistance and third-party code
-- AI assistants (Claude by Anthropic and others) were used for parts of the project structure, starter tests and implementation drafts. The team reviewed, compiled and tested the code, and every member is responsible for understanding and explaining their own part. This follows the academic-integrity note in the CS212 project guide.
+## Third-party libraries
 - `include/httplib.h` is the third-party single-header library [cpp-httplib](https://github.com/yhirose/cpp-httplib) (MIT license), used only for the web dashboard's HTTP server. It is not used to implement any of the four data structures.

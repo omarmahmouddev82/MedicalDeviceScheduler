@@ -1,3 +1,7 @@
+// httplib.h needs the Windows 10 API; some MinGW builds target an older version by default.
+#ifndef _WIN32_WINNT
+#define _WIN32_WINNT 0x0A00
+#endif
 #define WIN32_LEAN_AND_MEAN
 #include "httplib.h"
 #include <fstream>
@@ -62,7 +66,7 @@ int main() {
         bool hasTop = recentResults.peek(topRec);
 
         string json = "{";
-        json += "\"bstSize\":0,";
+        json += "\"bstSize\":" + to_string(devices.size()) + ",";
         json += "\"queueSize\":" + to_string(waitingQueue.size()) + ",";
         json += "\"stackSize\":" + to_string(recentResults.size()) + ",";
         json += "\"historySize\":" + to_string(history.size()) + ",";
@@ -86,7 +90,7 @@ int main() {
         if (devices.insert(d)) {
             res.set_content("{\"ok\":true,\"msg\":\"Device registered in BST successfully.\"}", "application/json");
         } else {
-            res.set_content("{\"ok\":false,\"msg\":\"Device ID already exists (or BST not merged yet).\"}", "application/json");
+            res.set_content("{\"ok\":false,\"msg\":\"Device ID already exists.\"}", "application/json");
         }
     });
 
