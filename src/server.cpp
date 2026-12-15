@@ -23,6 +23,13 @@ string readFile(const string& path) {
     return buffer.str();
 }
 
+// Finds a dashboard file whether the server is started from the project root or from src/ or build/.
+string readWebFile(const string& name) {
+    string content = readFile("web/" + name);
+    if (content.empty()) content = readFile("../web/" + name);
+    return content;
+}
+
 string escapeJson(const string& s) {
     string out;
     for (char c : s) {
@@ -58,7 +65,7 @@ int main() {
 
     // 1. تقديم ملفات HTML و CSS
     svr.Get("/", [](const httplib::Request&, httplib::Response& res) {
-        string html = readFile("../web/index.html");
+        string html = readWebFile("index.html");
         if (html.empty()) {
             res.status = 404;
             res.set_content("index.html not found", "text/plain");
@@ -68,7 +75,7 @@ int main() {
     });
 
     svr.Get("/style.css", [](const httplib::Request&, httplib::Response& res) {
-        string css = readFile("../web/style.css");
+        string css = readWebFile("style.css");
         res.set_content(css, "text/css; charset=utf-8");
     });
 

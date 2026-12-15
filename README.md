@@ -102,19 +102,19 @@ g++ --version
 ```
 
 ## Build and run
-Run the commands from the `src/` directory.
+Run all commands from the project root (the folder that contains `README.md`), which is where the VS Code terminal opens.
 
 ### 1. Console application (main deliverable)
 
 **Windows (PowerShell)**
 ```powershell
-g++ -std=c++17 -Wall -Wextra main.cpp BST.cpp Queue.cpp Stack.cpp LinkedList.cpp -I../include -o main.exe
+g++ -std=c++17 -Wall -Wextra src/main.cpp src/BST.cpp src/Queue.cpp src/Stack.cpp src/LinkedList.cpp -Iinclude -o main.exe
 .\main.exe
 ```
 
 **macOS / Linux**
 ```bash
-g++ -std=c++17 -Wall -Wextra main.cpp BST.cpp Queue.cpp Stack.cpp LinkedList.cpp -I../include -o main
+g++ -std=c++17 -Wall -Wextra src/main.cpp src/BST.cpp src/Queue.cpp src/Stack.cpp src/LinkedList.cpp -Iinclude -o main
 ./main
 ```
 
@@ -122,15 +122,17 @@ g++ -std=c++17 -Wall -Wextra main.cpp BST.cpp Queue.cpp Stack.cpp LinkedList.cpp
 
 **Windows (PowerShell)**
 ```powershell
-g++ -std=c++17 -D_WIN32_WINNT=0x0A00 server.cpp BST.cpp Queue.cpp Stack.cpp LinkedList.cpp -I../include -lws2_32 -o server.exe
+g++ -std=c++17 -D_WIN32_WINNT=0x0A00 src/server.cpp src/BST.cpp src/Queue.cpp src/Stack.cpp src/LinkedList.cpp -Iinclude -lws2_32 -o server.exe
 .\server.exe
 ```
 
 **macOS / Linux**
 ```bash
-g++ -std=c++17 -pthread server.cpp BST.cpp Queue.cpp Stack.cpp LinkedList.cpp -I../include -o server
+g++ -std=c++17 -pthread src/server.cpp src/BST.cpp src/Queue.cpp src/Stack.cpp src/LinkedList.cpp -Iinclude -o server
 ./server
 ```
+
+Keep that terminal open while you use the dashboard, and press `Ctrl+C` to stop the server. Stop it before you build or start it again.
 
 Then open Chrome at `http://localhost:8080`. The dashboard and the console application use the same data structure classes. If the dashboard does not run on your machine, the console application is complete on its own.
 
